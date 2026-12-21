@@ -13,6 +13,53 @@
       display: grid;
       place-items: center;
     }
+    .player {
+      position: relative;
+      width: 100%;
+    }
+    .landscape-button {
+      position: absolute;
+      top: max(8px, env(safe-area-inset-top));
+      right: max(8px, env(safe-area-inset-right));
+      z-index: 1;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, .65);
+      color: #fff;
+      font: 26px system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .iphone-player video::-webkit-media-controls-fullscreen-button {
+      display: none;
+    }
+    body.landscape-view {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+    }
+    .landscape-view .player {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+    }
+    .landscape-view video {
+      height: 100%;
+      max-height: none;
+    }
+    @media (orientation: portrait) {
+      .landscape-view .player {
+        inset: 50% auto auto 50%;
+        width: 100dvh;
+        height: 100dvw;
+        transform: translate(-50%, -50%) rotate(90deg);
+      }
+      .landscape-view .landscape-button {
+        top: max(8px, env(safe-area-inset-right));
+        right: max(8px, env(safe-area-inset-bottom));
+      }
+    }
     video {
       display: block;
       width: 100%;
@@ -24,12 +71,36 @@
   </style>
 </head>
 <body>
-  <video controls playsinline preload="metadata" aria-label="엘케이폴리머 영상">
-    <source src="./lkpolymer.mp4" type="video/mp4">
-    브라우저에서 동영상을 재생할 수 없습니다.
-  </video>
+  <div class="player">
+    <video controls playsinline preload="metadata" aria-label="엘케이폴리머 영상">
+      <source src="./lkpolymer.mp4" type="video/mp4">
+      브라우저에서 동영상을 재생할 수 없습니다.
+    </video>
+    <button class="landscape-button" type="button" aria-label="전체화면" hidden>⛶</button>
+  </div>
   <script>
     const video = document.querySelector('video');
+    const landscapeButton = document.querySelector('.landscape-button');
+
+    if (/iPhone|iPod/i.test(navigator.userAgent)) {
+      document.body.classList.add('iphone-player');
+      video.setAttribute('controlslist', 'nofullscreen');
+      landscapeButton.hidden = false;
+
+      function setLandscape(enabled) {
+        document.body.classList.toggle('landscape-view', enabled);
+        landscapeButton.setAttribute('aria-label', enabled ? '전체화면 종료' : '전체화면');
+        landscapeButton.textContent = enabled ? '×' : '⛶';
+      }
+
+      landscapeButton.addEventListener('click', () => {
+        setLandscape(!document.body.classList.contains('landscape-view'));
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setLandscape(false);
+      });
+    }
+
     const orientation = screen.orientation;
     let landscapeLocked = false;
 
