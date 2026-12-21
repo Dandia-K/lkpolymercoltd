@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>엘케이폴리머 영상</title>
+  <style>
+    html { background: #000; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+    }
+    video {
+      display: block;
+      width: 100%;
+      max-height: 100vh;
+      max-height: 100dvh;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <video controls playsinline preload="metadata" aria-label="엘케이폴리머 영상">
+    <source src="./lkpolymer.mp4" type="video/mp4">
+    브라우저에서 동영상을 재생할 수 없습니다.
+  </video>
+  <script>
+    const video = document.querySelector('video');
+    const orientation = screen.orientation;
+    let landscapeLocked = false;
+
+    document.addEventListener('fullscreenchange', async () => {
+      if (document.fullscreenElement === video && matchMedia('(pointer: coarse)').matches && orientation?.lock) {
+        try {
+          await orientation.lock('landscape');
+          landscapeLocked = document.fullscreenElement === video;
+          if (!landscapeLocked) orientation.unlock();
+        } catch {
+          // Keep the native fullscreen player when the browser disallows rotation.
+        }
+      } else if (landscapeLocked) {
+        landscapeLocked = false;
+        orientation.unlock();
+      }
+    });
+  </script>
+</body>
+</html>
