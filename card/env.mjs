@@ -1,0 +1,2 @@
+import m from 'mupdf';import fs from 'node:fs';import s from 'sharp';
+let doc=m.Document.openDocument(fs.readFileSync('1_환경마크_국문AI파일.ai'),'application/pdf'),p=doc.loadPage(0),scale=3000/p.getBounds()[2];let px=p.toPixmap(m.Matrix.scale(scale,scale),m.ColorSpace.DeviceRGB,true);let file='인증마크/환경표지_기후에너지환경부.png';console.log(await s(px.asPNG()).png().toFile(file));console.log((await s(file).stats()).isOpaque);await s(file).resize(285).flatten({background:'#eef1f5'}).toFile('envcheck.png')

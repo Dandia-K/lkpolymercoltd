@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "jsqr": "^1.4.0",
+    "mupdf": "^1.28.6",
+    "sharp": "^0.35.6"
+  }
+}
