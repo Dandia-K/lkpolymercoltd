@@ -592,36 +592,38 @@ html[lang="ja"] .footer-inner {
 }
 
 .timeline {
-  position: relative;
+  display: grid;
+  row-gap: 18px;
   max-width: 560px;
-  margin: 0 auto;
+  margin: 0;
   padding: 0;
   list-style: none;
-  text-align: center;
-}
-
-.timeline::before {
-  display: none;
+  text-align: start;
 }
 
 .timeline li {
-  position: relative;
-  margin-bottom: 18px;
-  padding: 0;
+  display: grid;
+  grid-template-columns: 12px 7ch minmax(0, 1fr);
+  align-items: start;
+  column-gap: 10px;
+}
+
+.timeline li strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .timeline li::before {
   content: "";
-  display: inline-block;
   width: 12px;
   height: 12px;
-  margin-right: 10px;
+  margin-top: .4em;
   border-radius: 50%;
   background: var(--accent);
   border: 3px solid #fff;
   box-shadow: 0 0 0 1px rgba(217, 143, 57, 0.3);
-  vertical-align: middle;
 }
+
 
 .certificate-item {
   display: flex;
