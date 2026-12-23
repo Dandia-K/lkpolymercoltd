@@ -64,6 +64,8 @@
     ["공공기관 입찰용 중소기업확인서입니다.", "SME confirmation certificate for public-sector bidding.", "公共機関の入札用中小企業確認書です。"],
     ["직접생산확인증명서", "Direct Production Confirmation Certificate", "直接生産確認証明書"],
     ["쓰레기봉투 직접생산확인증명서입니다.", "Certificate confirming the direct production of waste bags.", "ごみ袋の直接生産を確認する証明書です。"],
+    ["사회적기업 인증서", "Social Enterprise Certificate", "社会的企業認証書"],
+    ["고용노동부에서 발급한 사회적기업 인증서입니다.", "Social enterprise certificate issued by Korea’s Ministry of Employment and Labor.", "韓国の雇用労働部が発行した社会的企業認証書です。"],
     ["환경표지인증", "Environmental Label Certification", "環境ラベル認証"],
     ["종량제 쓰레기봉투 환경표지인증서입니다.", "Environmental label certificate for official waste bags.", "指定ごみ袋の環境ラベル認証書です。"],
     ["준비중", "Coming Soon", "準備中"],
@@ -180,6 +182,7 @@
     ["사업자등록증", "Business registration certificate", "事業者登録証"],
     ["중소기업확인서", "SME confirmation certificate", "中小企業確認書"],
     ["직접생산확인증명서", "Direct production confirmation certificate", "直接生産確認証明書"],
+    ["사회적기업 인증서", "social enterprise certificate", "社会的企業認証書"],
     ["환경표지인증서", "Environmental label certificate", "環境ラベル認証書"]
   ]) {
     add(`${ko} PDF 열기`, `Open ${en} PDF`, `${ja}のPDFを開く`);
