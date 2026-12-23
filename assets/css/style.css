@@ -101,17 +101,8 @@ button {
 .header-certifications img {
   display: block;
   width: auto;
-  height: calc(var(--certification-mark-height) * var(--mark-scale, 1));
+  height: var(--certification-mark-height);
   object-fit: contain;
-}
-
-
-.header-certifications img[src$="/social-enterprise.png"] {
-  --mark-scale: 1.125;
-}
-
-.header-certifications img[src$="/group-standard-sps.png"] {
-  --mark-scale: 0.875;
 }
 
 
