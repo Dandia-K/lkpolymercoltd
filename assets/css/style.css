@@ -92,6 +92,7 @@ button {
 }
 
 .header-certifications {
+  --certification-mark-height: 48px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -100,8 +101,17 @@ button {
 .header-certifications img {
   display: block;
   width: auto;
-  height: 48px;
+  height: calc(var(--certification-mark-height) * var(--mark-scale, 1));
   object-fit: contain;
+}
+
+
+.header-certifications img[src$="/social-enterprise.png"] {
+  --mark-scale: 1.125;
+}
+
+.header-certifications img[src$="/group-standard-sps.png"] {
+  --mark-scale: 0.875;
 }
 
 
@@ -888,11 +898,8 @@ html[lang="ja"] .footer-inner {
   }
 
   .header-certifications {
+    --certification-mark-height: 32px;
     gap: 8px;
-  }
-
-  .header-certifications img {
-    height: 32px;
   }
 
 
