@@ -68,11 +68,17 @@
       aspect-ratio: 16 / 9;
       object-fit: contain;
     }
+    @media (orientation: portrait) and (max-width: 768px) {
+      /* Keep the playback controls clear of the company name on the poster. */
+      body:not(.landscape-view) video[poster] {
+        height: calc(56.25vw + 96px);
+      }
+    }
   </style>
 </head>
 <body>
   <div class="player">
-    <video controls playsinline preload="metadata" aria-label="엘케이폴리머 영상">
+    <video controls playsinline preload="metadata" poster="./lkpolymer.jpg" aria-label="엘케이폴리머 영상">
       <source src="./lkpolymer.mp4" type="video/mp4">
       브라우저에서 동영상을 재생할 수 없습니다.
     </video>
